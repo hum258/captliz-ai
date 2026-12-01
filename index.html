@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clarix AI — Smart Practical Tools</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="magic-aura aura-top"></div>
+  <div class="magic-aura aura-bottom"></div>
+
+  <!-- Top Navbar: Official Logo Kept on the Right in Both Languages -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <img src="logo.png" alt="Clarix AI Official Logo" class="official-logo-img" />
+        <div>
+          <div class="brand-title">Clarix AI</div>
+          <div class="brand-handle">@clarix0_ai</div>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <a href="https://x.com/clarix0_ai" target="_blank" rel="noopener" class="btn-ghost" data-i18n="xFollow">حساب X الرسمي</a>
+        <button id="langToggle" class="btn-lang" type="button">English</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Clean Hero: Large Official Company Name + Exact Subtitle Only -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <h1 class="hero-company-title">Clarix AI</h1>
+      <p class="company-desc">
+        Smart practical tools in plain language that deliver a decisive action card—whether you type or speak your input.
+      </p>
+    </div>
+  </section>
+
+  <!-- Tools Directly Below Hero -->
+  <main class="container main-section">
+    <div id="toolsGrid" class="tools-grid"></div>
+  </main>
+
+  <!-- Tailored Workspace Modal -->
+  <div id="workspaceModal" class="modal-backdrop" aria-hidden="true">
+    <div id="modalCard" class="modal-card" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span id="modalNum" class="modal-num">01</span>
+          <div>
+            <div id="modalModeTag" class="mode-tag">وضع العمل المخصص</div>
+            <h3 id="modalTitle">عنوان الأداة</h3>
+            <p id="modalDesc">شرح مختصر للأداة</p>
+          </div>
+        </div>
+        <button id="closeModal" class="btn-close" type="button" aria-label="Close">✕</button>
+      </div>
+
+      <div id="customToolStage" class="custom-tool-stage"></div>
+
+      <div class="modal-body">
+        <div class="panel input-panel">
+          <div class="panel-top">
+            <label for="toolInput" id="inputLabel">أدخل التفاصيل أو سجّل صوتك مباشرة:</label>
+            <div class="input-helper-btns">
+              <button id="voiceBtn" class="btn-voice" type="button" data-i18n="voiceStart">🎙️ تسجيل صوتي</button>
+              <button id="fillSampleBtn" class="btn-sample" type="button" data-i18n="fillSample">✨ تعبئة مثال</button>
+            </div>
+          </div>
+
+          <div id="voiceStatus" class="voice-status" aria-live="polite"></div>
+          <div id="quickFields" class="quick-fields"></div>
+          <textarea id="toolInput" rows="4" placeholder="اكتب التفاصيل هنا أو اضغط على زر التسجيل الصوتي..."></textarea>
+
+          <div class="action-row">
+            <button id="runToolBtn" class="btn-primary" type="button" data-i18n="runBtn">إصدار القرار الواضح ⚡</button>
+            <button id="clearInputBtn" class="btn-ghost" type="button" data-i18n="clearBtn">مسح</button>
+          </div>
+        </div>
+
+        <div class="panel output-panel">
+          <div class="panel-top">
+            <span class="output-title" data-i18n="outputHeader">بطاقة القرار والوضوح</span>
+            <div class="output-actions">
+              <button id="printReceiptBtn" class="btn-sample hidden-btn" type="button" onclick="window.print()">🧾 طباعة الإيصال</button>
+              <button id="copyResultBtn" class="btn-sample" type="button" data-i18n="copyBtn">📋 نسخ النتيجة</button>
+            </div>
+          </div>
+          <div id="outputContent" class="output-content">
+            <div class="empty-state" data-i18n="emptyOutput">
+              اكتب حالتك أو سجّلها بصوتك أو جرّب مثالاً جاهزاً لتحصل على قرار واضح ومباشر.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Minimal Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div><strong>Clarix AI</strong> — @clarix0_ai</div>
+      <div class="footer-links" data-i18n="footerTag">قرارات واضحة بلا تعقيد</div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
