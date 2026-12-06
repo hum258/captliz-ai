@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clarix AI — مركز أدوات كلاريكس</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="icon" type="image/png" href="./logo.png" />
+</head>
+<body>
+
+  <!-- Entry Gate: Create Account / Login + 3 Plans (Free / Pro / Ultra) + Skip -->
+  <div id="entryGateModal" class="modal-backdrop gate-backdrop" aria-hidden="false">
+    <div class="gate-card" role="dialog" aria-modal="true">
+      <div class="gate-top">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <div class="official-logo-wrap" style="width:46px; height:46px; border-radius:50%;">
+            <img src="./logo.png" onerror="this.onerror=null;this.src='data:image/png;base64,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';" alt="Clarix AI" class="official-logo-img" />
+          </div>
+          <div>
+            <div class="brand-title" style="font-size:1.35rem;">Clarix <span class="brand-ai-accent">AI</span></div>
+            <div class="gate-sub" data-i18n="gateSub">مرحباً بك! سجّل دخولك أو أنشئ حسابك للمتابعة</div>
+          </div>
+        </div>
+        <button id="gateSkipBtn" type="button" class="btn-gate-skip" data-i18n="gateSkipBtn">تخطي ↗</button>
+      </div>
+
+      <div id="gateAuthPane" class="gate-auth-pane">
+        <div class="gate-tabs">
+          <button type="button" id="gateTabSignup" class="gate-tab active" data-i18n="gateSignupTab">إنشاء حساب</button>
+          <button type="button" id="gateTabLogin" class="gate-tab" data-i18n="gateLoginTab">تسجيل دخول</button>
+        </div>
+
+        <form id="gateAuthForm" class="simple-form" style="margin-top:14px;">
+          <div id="gateSignupFields" class="form-row-2">
+            <div class="form-group">
+              <label for="gateName" data-i18n="accNameLbl">الاسم الكامل</label>
+              <input id="gateName" type="text" placeholder="مثال: همام" />
+            </div>
+            <div class="form-group">
+              <label for="gateBrand" data-i18n="accBrandLbl">اسم المشروع / الشركة</label>
+              <input id="gateBrand" type="text" placeholder="مثال: Clarix Studio" />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="gateEmail" data-i18n="accEmailLbl">البريد الإلكتروني</label>
+              <input id="gateEmail" type="email" placeholder="name@example.com" required />
+            </div>
+            <div class="form-group">
+              <label for="gateCurrency" data-i18n="accCurLbl">العملة</label>
+              <select id="gateCurrency" class="form-select">
+                <option value="USD">USD ($)</option>
+                <option value="SYP">SYP (ل.س)</option>
+                <option value="SAR">SAR (ر.س)</option>
+                <option value="AED">AED (د.إ)</option>
+                <option value="EUR">EUR (€)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="action-row" style="margin-top:8px;">
+            <button type="submit" id="gateSubmitBtn" class="btn-primary" data-i18n="gateContinueBtn">متابعة واختيار الباقة ←</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="gatePlansPane" class="gate-plans-pane hidden-btn">
+        <div class="gate-plans-header">
+          <h3 data-i18n="gatePlansTitle">اختر الباقة المناسبة لحسابك</h3>
+          <p data-i18n="gatePlansSub">يمكنك البدء بالمجاني أو اختيار الباقة الاحترافية أو الألترا</p>
+        </div>
+
+        <div class="cycle-toggle-bar">
+          <button type="button" id="gateCycleMonthly" class="cycle-btn active" onclick="setBillingCycle('monthly')" data-i18n="cycleMonthly">شهري</button>
+          <button type="button" id="gateCycleYearly" class="cycle-btn" onclick="setBillingCycle('yearly')" data-i18n="cycleYearly">سنوي (وفر شهرين)</button>
+        </div>
+
+        <div class="three-plans-grid">
+          <div class="tier-card tier-pro">
+            <div class="tier-name" data-i18n="tierPro">البرو</div>
+            <div class="tier-price" id="gatePricePro">$2<span>/شهر</span></div>
+            <ul class="tier-list">
+              <li>✓ استخدام غير محدود لجميع الأدوات الـ 15</li>
+              <li>✓ فواتير وعروض أسعار بهوية وشعار مخصص</li>
+              <li>✓ تصدير Excel/CSV + دفتر العملاء والأرباح</li>
+              <li>✓ إرسال مباشر لواتساب بدون علامة المنصة</li>
+            </ul>
+            <button type="button" class="btn-primary tier-btn" onclick="selectGatePlanAndEnter('pro')" data-i18n="chooseProTierBtn">اختيار البرو</button>
+          </div>
+
+          <div class="tier-card tier-ultra">
+            <div class="tier-name" data-i18n="tierUltra">الألترا</div>
+            <div class="tier-price" id="gatePriceUltra">$20<span>/شهر</span></div>
+            <ul class="tier-list">
+              <li>✓ كل مزايا البرو + تصدير تقويم الموبايل (.ics)</li>
+              <li>✓ بطاقات مشاركة ومعاينة تفاعلية للعملاء</li>
+              <li>✓ أرشيف سجل دائم غير محدود + قوالب سريعة</li>
+              <li>✓ متابعة الخطط والمهام اليومية داخل لوحتك</li>
+            </ul>
+            <button type="button" class="btn-primary tier-btn ultra-btn" onclick="selectGatePlanAndEnter('ultra')" data-i18n="chooseUltraTierBtn">اختيار الألترا</button>
+          </div>
+
+          <div class="tier-card tier-super">
+            <div class="tier-name" data-i18n="tierSuper">سوبر ألترا</div>
+            <div class="tier-price" id="gatePriceSuper">$100<span>/شهر</span></div>
+            <ul class="tier-list">
+              <li>✓ صلاحيات أعمال كاملة مفتوحة بالكامل</li>
+              <li>✓ جداول وتحليلات متقدمة للفرق والمشاريع</li>
+              <li>✓ أولوية قصوى وتخصيص كامل للهوية والتقارير</li>
+              <li>✓ وصول فوري لكافة الميزات والتحديثات</li>
+            </ul>
+            <button type="button" class="btn-primary super-btn tier-btn" onclick="selectGatePlanAndEnter('super')" data-i18n="chooseSuperTierBtn">اختيار سوبر ألترا</button>
+          </div>
+        </div>
+
+        <div style="margin-top:12px; text-align:center;">
+          <button type="button" class="btn-gate-skip" onclick="enterMainApp()" data-i18n="gateSkipBtn">تخطي ↗</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="clarixTechCanvas" class="clarix-tech-canvas" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="official-logo-wrap" title="Clarix AI Official Logo">
+          <img src="./logo.png" onerror="this.onerror=null;this.src='data:image/png;base64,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';" alt="Clarix AI Official Logo" class="official-logo-img" />
+        </div>
+        <div>
+          <div class="brand-title">Clarix <span class="brand-ai-accent">AI</span></div>
+          <div class="brand-handle">@clarix0_ai</div>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <button id="navDashboardBtn" class="btn-ghost" type="button">
+          <span data-i18n="dashNav">📊 لوحتي</span>
+        </button>
+        <button id="navProBtn" class="btn-pro-nav" type="button">
+          <span data-i18n="proNav">⭐ اشتراك Pro</span>
+        </button>
+        <button id="navAccountBtn" class="btn-account-nav" type="button">
+          <span data-i18n="createAccountNav">إنشاء حساب</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-tech-glow" aria-hidden="true"></div>
+    <div class="or-light-beams" aria-hidden="true">
+      <div class="or-beam b1"></div>
+      <div class="or-beam b2"></div>
+      <div class="or-beam b3"></div>
+    </div>
+    <div class="fb-aurora-orb orb-1" aria-hidden="true"></div>
+    <div class="fb-aurora-orb orb-2" aria-hidden="true"></div>
+    <div class="container hero-inner">
+      
+      <h1 class="hero-company-title">Clarix <span class="hero-title-accent">AI</span></h1>
+      <p class="company-bio" data-i18n="companyBio">
+        منصة متكاملة تجمع أقوى الأدوات العملية للشغل والحياة اليومية: حساب الأرباح وفرق الصرف، فحص العقود، الفواتير، تصفية الديون، ميزانية البيت والراتب، السفر والحقائب، السعرات والماء، وتخطيط الدراسة والمشاوير.
+      </p>
+
+      <div class="hero-cta-wrap">
+        <a href="#toolsSection" class="btn-browse-tools">
+          <span data-i18n="exploreEnginesBtn">ابدأ حل مشكلتك الآن</span>
+          <span>↓</span>
+        </a>
+        <button type="button" class="btn-promo-chip" onclick="openProSubModal()" data-i18n="heroPromoChip">
+          🎁 عرض خاص: Pro بـ $2/شهر أو $20/سنة
+        </button>
+      </div>
+    </div>
+  </section>
+    </div>
+  </section>
+
+  <main id="toolsSection" class="container main-section">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title" data-i18n="sectionTitle">أدوات الشغل والحياة اليومية (15 أداة)</h2>
+        <p class="section-sub" data-i18n="sectionSub">اختر الأداة التي تحتاجها الآن — واجهة بسيطة بالأزرار، حسابات دقيقة 100%، ونتائج جاهزة للنسخ أو الطباعة أو الإرسال عبر واتساب.</p>
+      </div>
+      <div class="search-wrap">
+        <input id="toolSearch" type="search" placeholder="ابحث عن مشكلة: عقد، تسوية، ربح، تسعير، فاتورة، ديون..." />
+      </div>
+    </div>
+
+    
+    
+    <div class="bt-proof-strip" aria-label="مميزات المنصة">
+      <div class="bt-proof-card">
+        <strong>حسابات وتقويم فوري</strong>
+        <span>.ics &amp; CSV</span>
+      </div>
+      <div class="bt-proof-card">
+        <strong>مستشار ذكي صوتي ونصي</strong>
+        <span>توجيه فوري</span>
+      </div>
+      <div class="bt-proof-card">
+        <strong>حفظ محلي سريع وآمن</strong>
+        <span>على جهازك</span>
+      </div>
+    </div>
+
+    <div class="clx-flow-strip" aria-label="خطوات العمل السريعة">
+      <div class="clx-flow-step">
+        <div class="clx-flow-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+        </div>
+        <div>
+          <strong>1. سولف أو احكِ مشكلتك</strong>
+          <span>ردّ طبيعي وتوجيه فوري للأداة المناسبة</span>
+        </div>
+      </div>
+      <div class="clx-flow-step">
+        <div class="clx-flow-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
+        </div>
+        <div>
+          <strong>2. تعبئة وحساب دقيق</strong>
+          <span>الأداة تحسب الأرقام والمواعيد والبنود</span>
+        </div>
+      </div>
+      <div class="clx-flow-step">
+        <div class="clx-flow-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+        </div>
+        <div>
+          <strong>3. تصدير ومشاركة جاهزة</strong>
+          <span>تقويم (.ics)، Excel، طباعة، أو واتساب</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="quickScenarioBar" class="smart-router-box">
+      <div class="smart-router-top">
+        <span class="qs-label" data-i18n="qsTitle">⚡ احكِ لي مشكلتك بكلامك وأنا أوجّهك للأداة المناسبة وأجهّزها لك:</span>
+        <div class="inline-role-pills" id="inlineRolePills">
+          <button type="button" class="mini-role-btn active" onclick="selectRouterRole('all', this)">الكل</button>
+          <button type="button" class="mini-role-btn" onclick="selectRouterRole('store', this)">🏪 متجر/شركة</button>
+          <button type="button" class="mini-role-btn" onclick="selectRouterRole('freelancer', this)">💼 مستقل</button>
+          <button type="button" class="mini-role-btn" onclick="selectRouterRole('student', this)">🎓 طالب/موظف</button>
+        </div>
+        <span id="smartRouterVoiceStatus" class="voice-status" style="margin:0;"></span>
+      </div>
+      <div class="smart-router-input-row">
+        <input id="smartRouterInput" type="text" placeholder="احكِ لي مشكلتك بكلامك وأنا أوجّهك للأداة المناسبة وأجهّزها لك" />
+        <button id="smartRouterVoiceBtn" type="button" class="btn-voice" data-i18n="voiceStart">🎙️ صوت</button>
+        <button id="smartRouterGoBtn" type="button" class="btn-primary" style="padding:10px 18px;" data-i18n="smartGoBtn">حل مشكلتي ⚡</button>
+      </div>
+      <div id="smartRouterQuickPills" class="smart-router-pills">
+        <button type="button" class="qs-pill" onclick="routeProblemText(this.textContent)" data-i18n="qs1">🏠 تقسيم الراتب وميزانية البيت</button>
+        <button type="button" class="qs-pill" onclick="routeProblemText(this.textContent)" data-i18n="qs2">🧳 تخطيط السفر والحقائب</button>
+        <button type="button" class="qs-pill" onclick="routeProblemText(this.textContent)" data-i18n="qs3">🥗 حساب السعرات والماء اليومي</button>
+        <button type="button" class="qs-pill" onclick="routeProblemText(this.textContent)" data-i18n="qs4">🧾 إصدار فاتورة أو فحص عقد</button>
+      </div>
+      <div id="aiAdvisorResult" class="advisor-card hidden"></div>
+    </div>
+
+    <div id="categoryTabsBar" class="category-tabs-bar">
+      <button type="button" class="cat-tab active" data-cat="all" data-i18n="catAll">✨ الكل</button>
+      <button type="button" class="cat-tab" data-cat="work" data-i18n="catWork">💼 شغل ومال</button>
+      <button type="button" class="cat-tab" data-cat="life" data-i18n="catLife">🏠 البيت والمشاوير</button>
+      <button type="button" class="cat-tab" data-cat="wellness" data-i18n="catWellness">🧳 الصحة والسفر والدراسة</button>
+    </div>
+
+    <div class="v56-tools-window" id="v56ToolsWindow">
+      <div class="v56-tools-window-bar">
+        <div class="v53-window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="v56-tools-window-title">Clarix AI — Tools</div>
+        <div class="v56-tools-window-hint" id="v56ActiveThemeBadge">🎨 Theme Synced</div>
+      </div>
+      <div class="v56-tools-window-inner">
+        <div id="toolsGrid" class="tools-grid"></div>
+      </div>
+    </div>
+
+    <div id="toolsExpandWrap" class="tools-expand-wrap">
+      <button id="toggleAllToolsBtn" type="button" class="btn-expand-tools" data-i18n="showAllToolsBtn">📂 تصفح جميع الأدوات (15) ↓</button>
+    </div>
+  </main>
+
+  <div id="workspaceModal" class="modal-backdrop" aria-hidden="true">
+    <div id="modalCard" class="modal-card" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span id="modalNum" class="modal-num">01</span>
+          <div>
+            <div id="modalModeTag" class="mode-tag">وضع العمل السريع</div>
+            <h3 id="modalTitle">عنوان الأداة</h3>
+            <p id="modalDesc">شرح واضح ومبسط للأداة</p>
+          </div>
+        </div>
+        <button id="closeModal" class="btn-close" type="button" onclick="closeAnyOpenModal(this)" aria-label="Close">✕</button>
+      </div>
+
+      <div id="dailyQuotaBanner" class="daily-quota-banner"></div>
+
+      <div class="v57-tool-app-frame" id="v57ToolAppFrame">
+        <div class="v57-tool-app-bar">
+          <div class="v53-window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="v57-tool-app-title" id="v57ToolAppBarTitle">Clarix Tool Studio</div>
+          <span class="v57-tool-app-pill" id="v57ToolAppBarBadge">Play-Grade App</span>
+        </div>
+        <div class="v57-tool-app-body">
+          <div id="customToolStage" class="custom-tool-stage"></div>
+          <div id="v57PremiumControlsBar" class="v57-premium-bar"></div>
+          <div class="modal-body v57-clean-modal-body">
+            <div class="panel input-panel">
+              <div class="panel-top">
+                <label for="toolInput" id="inputLabel">تفاصيل إضافية مختصرة:</label>
+                <div class="input-helper-btns">
+                  <button id="voiceBtn" class="btn-voice" type="button" data-i18n="voiceStart">🎙️ صوت</button>
+                  <button id="fillSampleBtn" class="btn-sample" type="button" data-i18n="fillSample">✨ مثال سريع</button>
+                </div>
+              </div>
+
+              <div id="attachedFilesBar" class="attached-files-bar"></div>
+              <div id="voiceStatus" class="voice-status" aria-live="polite"></div>
+              <div id="quickFields" class="quick-fields v58-secondary-fields"></div>
+              <textarea id="toolInput" rows="2" placeholder="اكتب ملاحظة قصيرة أو اتركها فارغة..."></textarea>
+
+              <div class="action-row">
+                <button id="runToolBtn" class="btn-primary" type="button" data-i18n="runBtn">توليد وحفظ النتيجة الآن ⚡</button>
+                <button id="clearInputBtn" class="btn-ghost" type="button" data-i18n="clearBtn">مسح</button>
+              </div>
+            </div>
+
+            <div class="panel output-panel">
+              <div class="panel-top">
+                <span class="output-title" data-i18n="outputHeader">النتيجة والجدول الجاهز</span>
+                <div class="output-actions">
+                  <button id="exportIcsBtn" class="btn-sample hidden-btn" type="button" onclick="downloadCalendarIcs()" data-i18n="exportIcsBtn">📅 تقويم الهاتف (.ics)</button>
+                  <button id="exportCsvBtn" class="btn-sample hidden-btn" type="button" onclick="exportCurrentResultCsv()" data-i18n="exportCsvBtn">📊 تصدير Excel / CSV</button>
+                  <button id="printReceiptBtn" class="btn-sample hidden-btn" type="button" onclick="window.print()" data-i18n="printBtn">🧾 طباعة / PDF</button>
+                  <button id="copyResultBtn" class="btn-sample" type="button" data-i18n="copyBtn">📋 نسخ</button>
+                </div>
+              </div>
+              <div id="outputContent" class="output-content">
+                <div class="empty-state" data-i18n="emptyOutput">
+                  أدخل بياناتك في الواجهة العلوية واضغط زر التوليد لتحصل على نتيجة مرتبة وجاهزة.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Saved History Modal (Last 10 Items) -->
+  <div id="historyArchiveModal" class="modal-backdrop" aria-hidden="true">
+    <div class="simple-modal-card account-enterprise-card" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <div>
+          <div class="mode-tag" data-i18n="historyBadge">الأرشيف المحلي • آخر 3 عمليات (مجاني) / غير محدود (Pro)</div>
+          <h3 data-i18n="historyTitle">سجل الفواتير والعقود والنتائج المحفوظة</h3>
+          <p data-i18n="historySub">أعد فتح أي نتيجة أو فاتورة أو عقد تم توليده بضغطة واحدة للطباعة أو الحفظ PDF.</p>
+        </div>
+        <button id="closeHistoryModal" class="btn-close" type="button" onclick="closeAnyOpenModal(this)">✕</button>
+      </div>
+      <div id="historyArchiveList" class="history-archive-list"></div>
+      <div class="action-row" style="margin-top:14px;">
+        <button id="clearHistoryArchiveBtn" type="button" class="btn-ghost" style="color:#dc2626; border-color:#fecaca;" data-i18n="clearHistoryBtn">مسح السجل</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="infoDocModal" class="modal-backdrop" aria-hidden="true">
+    <div class="simple-modal-card info-doc-card" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <div>
+          <div id="infoDocBadge" class="mode-tag">Clarix AI</div>
+          <h3 id="infoDocTitle">عنوان القسم</h3>
+          <p id="infoDocSub">ملخص واضح ومباشر</p>
+        </div>
+        <button id="closeInfoDocModal" class="btn-close" type="button" onclick="closeAnyOpenModal(this)">✕</button>
+      </div>
+      <div id="infoDocBody" class="info-doc-body"></div>
+    </div>
+  </div>
+
+  <div id="accountModal" class="modal-backdrop" aria-hidden="true">
+    <div class="simple-modal-card account-enterprise-card" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <div class="official-logo-wrap" style="width:42px; height:42px; border-radius:11px;">
+            <img src="./logo.png" onerror="this.onerror=null;this.src='data:image/png;base64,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';" alt="Clarix AI" class="official-logo-img" />
+          </div>
+          <div>
+            <div class="mode-tag" data-i18n="accBadge">مساحة عمل Clarix AI • إعداد الحساب</div>
+            <h3 id="accountModalTitle" data-i18n="accTitle">إنشاء حساب وتخصيص مساحة العمل</h3>
+            <p id="accountModalSub" data-i18n="accSub">خطوات سريعة لتجهيز هويتك التجارية وترويسة فواتيرك وعملتك المفضلة.</p>
+          </div>
+        </div>
+        <button id="closeAccountModal" class="btn-close" type="button" onclick="closeAnyOpenModal(this)">✕</button>
+      </div>
+
+      <div id="accStepIndicator" class="acc-stepper">
+        <div class="acc-step active" data-step-badge="1"><span>1</span> <strong data-i18n="step1Lbl">الهوية الأساسية</strong></div>
+        <div class="acc-step-line"></div>
+        <div class="acc-step" data-step-badge="2"><span>2</span> <strong data-i18n="step2Lbl">تخصيص العملة والنشاط</strong></div>
+        <div class="acc-step-line"></div>
+        <div class="acc-step" data-step-badge="3"><span>3</span> <strong data-i18n="step3Lbl">لوحة الحساب الجاهزة</strong></div>
+      </div>
+
+      <form id="simpleAccountForm" class="simple-form">
+        <div id="accStep1Pane" class="acc-pane">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="accName" data-i18n="accNameLbl">الاسم الكامل</label>
+              <input id="accName" type="text" placeholder="مثال: أحمد المنصور" required />
+            </div>
+            <div class="form-group">
+              <label for="accBrand" data-i18n="accBrandLbl">اسم الشركة أو المشروع (للفواتير)</label>
+              <input id="accBrand" type="text" placeholder="مثال: استوديو الأفق الرقمي" />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="accEmail" data-i18n="accEmailLbl">البريد الإلكتروني الرسمي</label>
+              <input id="accEmail" type="email" placeholder="name@company.com" required />
+            </div>
+            <div class="form-group">
+              <label for="accPhone" data-i18n="accPhoneLbl">رقم الهاتف / واتساب للترويسة</label>
+              <input id="accPhone" type="tel" placeholder="+963 / +966..." />
+            </div>
+          </div>
+
+          <div class="action-row" style="margin-top:6px;">
+            <button type="button" id="accNextToStep2Btn" class="btn-primary" data-i18n="accNextBtn">التالي: تخصيص العملة والنشاط ←</button>
+          </div>
+        </div>
+
+        <div id="accStep2Pane" class="acc-pane hidden-btn">
+          <div class="form-group">
+            <label data-i18n="accRoleLbl">طبيعة عملك الأساسية (لتوجيه المحركات الـ 8 تلقائياً)</label>
+            <div class="role-pills-grid" id="accRoleGrid">
+              <button type="button" class="role-pill active" data-role="freelancer" data-i18n="roleFreelancer">💼 مستقل / مقدم خدمات</button>
+              <button type="button" class="role-pill" data-role="business" data-i18n="roleBusiness">🏢 شركة / متجر تجاري</button>
+              <button type="button" class="role-pill" data-role="startup" data-i18n="roleStartup">🚀 مشروع ناشئ / تقني</button>
+              <button type="button" class="role-pill" data-role="personal" data-i18n="rolePersonal">📊 إدارة مالية شخصية</button>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="accCurrency" data-i18n="accCurLbl">العملة الافتراضية المعتمدة</label>
+              <select id="accCurrency" class="form-select">
+                <option value="USD">USD ($) — دولار أمريكي</option>
+                <option value="SYP">SYP (ل.س) — ليرة سورية</option>
+                <option value="SAR">SAR (ر.س) — ريال سعودي</option>
+                <option value="AED">AED (د.إ) — درهم إماراتي</option>
+                <option value="EUR">EUR (€) — يورو أوروبي</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="accTaxId" data-i18n="accTaxLbl">الرقم الضريبي أو السجل (اختياري)</label>
+              <input id="accTaxId" type="text" placeholder="مثال: TRN-90412" />
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="accCustomLogo" data-i18n="accLogoLbl">⭐ شعار شركتك الخاص للفواتير (ميزة Pro)</label>
+              <input id="accCustomLogo" type="file" accept="image/*" />
+            </div>
+            <div class="form-group">
+              <label for="accInvoiceColor" data-i18n="accColorLbl">⭐ لون ترويسة الفاتورة الرسمي (ميزة Pro)</label>
+              <select id="accInvoiceColor" class="form-select">
+                <option value="#050508">أسود ملكي فاخر (#050508)</option>
+                <option value="#b45309">ذهبي دافئ (#B45309)</option>
+                <option value="#0284c7">أزرق تقني (#0284C7)</option>
+                <option value="#047857">زمردي (#047857)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>🎨 لون وخلفية الموقع (يُحفظ تلقائياً مع حسابك)</label>
+            <div class="cx-theme-swatches" id="accThemeSwatches">
+              <button type="button" class="cx-swatch-btn" data-cx-theme-pick="champagne" onclick="selectPremiumSiteTheme('champagne', this)">
+                <span>🥂 ذهبي ملكي</span>
+                <span class="cx-swatch-dots"><i style="background:#fcfaf6;"></i><i style="background:#b45309;"></i><i style="background:#d97706;"></i></span>
+              </button>
+              <button type="button" class="cx-swatch-btn" data-cx-theme-pick="emerald" onclick="selectPremiumSiteTheme('emerald', this)">
+                <span>🌿 زمردي هادئ</span>
+                <span class="cx-swatch-dots"><i style="background:#f4fbf8;"></i><i style="background:#0d9488;"></i><i style="background:#059669;"></i></span>
+              </button>
+              <button type="button" class="cx-swatch-btn" data-cx-theme-pick="obsidian" onclick="selectPremiumSiteTheme('obsidian', this)">
+                <span>🌌 ليلي عميق</span>
+                <span class="cx-swatch-dots"><i style="background:#060911;"></i><i style="background:#38bdf8;"></i><i style="background:#818cf8;"></i></span>
+              </button>
+              <button type="button" class="cx-swatch-btn active" data-cx-theme-pick="pearl" onclick="selectPremiumSiteTheme('pearl', this)">
+                <span>☀️ لؤلؤي مضيء</span>
+                <span class="cx-swatch-dots"><i style="background:#f8fafd;"></i><i style="background:#0284c7;"></i><i style="background:#4f46e5;"></i></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="action-row" style="margin-top:6px;">
+            <button type="button" id="accBackToStep1Btn"  class="btn-ghost" data-i18n="accBackBtn">→ رجوع</button>
+            <button type="submit" class="btn-primary" data-i18n="accFinishBtn">إنشاء الحساب وتفعيل مساحة العمل ✓</button>
+          </div>
+        </div>
+      </form>
+
+      <div id="accCompletedDashboard" class="acc-dashboard hidden-btn">
+        <div class="acc-welcome-banner">
+          <div class="acc-avatar-circle" id="accAvatarInitials">CA</div>
+          <div style="flex:1;">
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <strong id="dashUserName" style="font-size:1.12rem; color:#090d16;">Clarix User</strong>
+              <span class="verified-badge" data-i18n="verifiedBadge">✓ حساب مُفعّل</span>
+            </div>
+            <div id="dashBrandMeta" style="font-size:0.86rem; color:#475569;">@clarix0_ai • USD</div>
+          </div>
+          <button type="button" id="editAccProfileBtn" class="btn-sample" data-i18n="editProfileBtn">✏️ تعديل البيانات</button>
+        </div>
+
+        <div class="acc-stats-strip">
+          <div class="acc-stat-box">
+            <span data-i18n="statPlanLbl">الباقة الحالية</span>
+            <strong id="dashPlanName">Free Core (11 Tools)</strong>
+          </div>
+          <div class="acc-stat-box">
+            <span data-i18n="statCurLbl">العملة المربوطة</span>
+            <strong id="dashCurrencyVal">USD</strong>
+          </div>
+          <div class="acc-stat-box">
+            <span data-i18n="statHeaderLbl">ترويسة الفواتير</span>
+            <strong data-i18n="statReadyVal">جاهزة للطباعة ✓</strong>
+          </div>
+        </div>
+
+        <div class="acc-quick-launch">
+          <div style="font-size:0.86rem; font-weight:800; color:#090d16; margin-bottom:8px;" data-i18n="quickLaunchTitle">ابدأ مباشرة بأحد محركاتك المربوطة بحسابك:</div>
+          <div class="preset-chips-row">
+            <button type="button" class="preset-chip" onclick="document.getElementById('accountModal').classList.remove('open'); openTool(4);" data-i18n="qlInvoice">🧾 إصدار فاتورة باسم مشروعك</button>
+            <button type="button" class="preset-chip" onclick="document.getElementById('accountModal').classList.remove('open'); openTool(1);" data-i18n="qlProfit">📊 حساب صافي الربح ونقطة التعادل</button>
+            <button type="button" class="preset-chip" onclick="document.getElementById('accountModal').classList.remove('open'); openTool(2);" data-i18n="qlContract">🛡️ تدقيق عقد وكشف الفخاخ</button>
+          </div>
+        </div>
+
+        <div class="action-row" style="margin-top:16px; border-top:1px solid #e2e8f0; padding-top:14px;">
+          <button type="button" id="dashUpgradeProBtn" class="btn-primary" data-i18n="dashUpgradeBtn">⭐ ترقية الحساب إلى Pro</button>
+          <button type="button" id="logoutAccBtn" class="btn-ghost" style="color:#dc2626; border-color:#fecaca;" data-i18n="accLogoutBtn">تسجيل خروج</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="contactModal" class="modal-backdrop" aria-hidden="true">
+    <div class="simple-modal-card" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <div>
+          <div class="mode-tag" data-i18n="contactBadge">تواصل مباشر</div>
+          <h3 data-i18n="contactTitle">تواصل معنا</h3>
+          <p data-i18n="contactSub">اختر الوسيلة الأسرع للتواصل المباشر مع فريق Clarix AI:</p>
+        </div>
+        <button id="closeContactModal" class="btn-close" type="button" onclick="closeAnyOpenModal(this)">✕</button>
+      </div>
+
+      <div class="direct-contact-options">
+        <a href="https://x.com/clarix0_ai" target="_blank" rel="noopener" class="direct-channel-card x-channel">
+          <div class="channel-icon">𝕏</div>
+          <div class="channel-info">
+            <strong data-i18n="xChannelTitle">حسابنا الرسمي على منصة X</strong>
+            <span dir="ltr">@clarix0_ai</span>
+          </div>
+          <span class="channel-arrow">↗</span>
+        </a>
+
+        <a href="https://wa.me/2173083468" target="_blank" rel="noopener" class="direct-channel-card wa-channel">
+          <div class="channel-icon">💬</div>
+          <div class="channel-info">
+            <strong data-i18n="waChannelTitle">واتساب مباشر</strong>
+            <span dir="ltr">+2173083468</span>
+          </div>
+          <span class="channel-arrow">↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div id="aiCallModal" class="modal-backdrop" aria-hidden="true">
+    <div class="call-modal-card" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span class="call-avatar">🤖</span>
+          <div>
+            <div class="mode-tag" data-i18n="callBadge">مستشار كلاريكس المدرّب على المحركات الـ 8</div>
+            <h3 data-i18n="callTitle">المساعد الذكي</h3>
+            <p data-i18n="callSub">احكِ مشكلتك أو اختر موضوعك، ويرشدك الروبوت فوراً للمحرك المناسب ويعطيك خطة واضحة.</p>
+          </div>
+        </div>
+        <button id="closeCallModal" class="btn-close" type="button" onclick="closeAnyOpenModal(this)">✕</button>
+      </div>
+
+      <div class="call-status-bar">
+        <div class="call-wave" id="callWave">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div id="callStateText" class="call-state-text" data-i18n="callReadyState">جاهز للمكالمة الصوتية أو النصية مع مستشار كلاريكس</div>
+        <button id="toggleLiveCallBtn" class="btn-primary" type="button" data-i18n="startSpeakBtn">🎙️ ابدأ التحدث الآن</button>
+      </div>
+
+      <div class="call-topics" id="callTopicsList">
+        <button type="button" class="preset-chip" data-call-topic="profit" data-i18n="topicProfit">💰 حساب صافي الربح ونقطة التعادل</button>
+        <button type="button" class="preset-chip" data-call-topic="split" data-i18n="topicSplit">🧮 تسوية المصاريف المشتركة بين الشركاء</button>
+        <button type="button" class="preset-chip" data-call-topic="invoice" data-i18n="topicInvoice">🧾 إصدار فاتورة أو عرض سعر للطباعة</button>
+        <button type="button" class="preset-chip" data-call-topic="debt" data-i18n="topicDebt">📅 جدولة الأقساط وتاريخ تصفية الديون</button>
+        <button type="button" class="preset-chip" data-call-topic="contract" data-i18n="topicContract">🛡️ كشف فخاخ العقود وتعديلها</button>
+      </div>
+
+      <div id="callTranscriptBox" class="call-transcript-box">
+        <div class="bot-msg" id="initialBotGreeting" data-i18n="initialBotMsg">أهلاً بك في Clarix AI! أنا مدرّب على جميع المحركات الـ 8. اضغط على «ابدأ التحدث الآن» أو اختر أحد المواضيع أعلاه وسأرشدك للمحرك الأنسب فوراً.</div>
+      </div>
+
+      <div class="call-input-row">
+        <input id="callTextInput" type="text" placeholder="أو اكتب سؤالك هنا للمستشار..." />
+        <button id="sendCallTextBtn" class="btn-primary" type="button" data-i18n="sendBtn">إرسال</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="settingsModal" class="modal-backdrop" aria-hidden="true">
+    <div class="settings-card" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <div>
+          <div class="mode-tag" data-i18n="settingsBadge">تخصيص التجربة</div>
+          <h3 data-i18n="settingsTitle">إعدادات الموقع البسيطة</h3>
+        </div>
+        <button id="closeSettingsModal" class="btn-close" type="button" onclick="closeAnyOpenModal(this)">✕</button>
+      </div>
+
+      <div class="settings-list">
+
+        <div class="setting-item" style="flex-direction:column; align-items:stretch;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+            <div>
+              <strong>🎨 خلفية وألوان الموقع (ميزة مشتركي Pro / البريميوم)</strong>
+              <p>غيّر ألوان الواجهة والخلفية مع الحفاظ على نفس اللمسات الضوئية الساحرة</p>
+            </div>
+            <span id="premiumThemeStatusTag" class="pro-lock-chip">⭐ للمشتركين</span>
+          </div>
+          <div class="cx-theme-swatches" id="cxThemeSwatches">
+            <button type="button" class="cx-swatch-btn active" data-cx-theme-pick="pearl" onclick="selectPremiumSiteTheme('pearl', this)">
+              <span>☀️ اللؤلؤي المضيء (افتراضي)</span>
+              <span class="cx-swatch-dots"><i style="background:#f8fafd;"></i><i style="background:#0284c7;"></i><i style="background:#4f46e5;"></i></span>
+            </button>
+            <button type="button" class="cx-swatch-btn" data-cx-theme-pick="champagne" onclick="selectPremiumSiteTheme('champagne', this)">
+              <span>🥂 الشامبانيا الذهبي (Pro)</span>
+              <span class="cx-swatch-dots"><i style="background:#fcfaf6;"></i><i style="background:#b45309;"></i><i style="background:#d97706;"></i></span>
+            </button>
+            <button type="button" class="cx-swatch-btn" data-cx-theme-pick="emerald" onclick="selectPremiumSiteTheme('emerald', this)">
+              <span>🌿 الزمردي الهادئ (Pro)</span>
+              <span class="cx-swatch-dots"><i style="background:#f4fbf8;"></i><i style="background:#0d9488;"></i><i style="background:#059669;"></i></span>
+            </button>
+            <button type="button" class="cx-swatch-btn" data-cx-theme-pick="obsidian" onclick="selectPremiumSiteTheme('obsidian', this)">
+              <span>🌌 الليلي الملكي (Pro)</span>
+              <span class="cx-swatch-dots"><i style="background:#060911;"></i><i style="background:#38bdf8;"></i><i style="background:#818cf8;"></i></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="setting-item">
+          <div>
+            <strong data-i18n="fontSizeTitle">حجم الخط المريح للقراءة</strong>
+            <p data-i18n="fontSizeDesc">تكبير أو تصغير النصوص داخل الموقع والأدوات</p>
+          </div>
+          <div class="seg-btns">
+            <button type="button" class="seg-btn active" data-font-size="normal" data-i18n="fontNormal">عادي</button>
+            <button type="button" class="seg-btn" data-font-size="large" data-i18n="fontLarge">كبير</button>
+          </div>
+        </div>
+
+        <div class="setting-item">
+          <div>
+            <strong data-i18n="defCurrencyTitle">العملة الافتراضية في محركات المال</strong>
+            <p data-i18n="defCurrencyDesc">تظهر تلقائياً عند فتح محركات الربح والفواتير</p>
+          </div>
+          <div class="seg-btns">
+            <button type="button" class="seg-btn active" data-currency="USD">USD ($)</button>
+            <button type="button" class="seg-btn" data-currency="EUR">EUR (€)</button>
+            <button type="button" class="seg-btn" data-currency="SYP">SYP</button>
+          </div>
+        </div>
+
+        <div class="setting-item">
+          <div>
+            <strong data-i18n="voiceToggleTitle">نطق ردود المستشار الذكي صوتياً</strong>
+            <p data-i18n="voiceToggleDesc">قراءة رد روبوت كلاريكس بصوت واضح أثناء المكالمة</p>
+          </div>
+          <label class="switch">
+            <input id="voiceReplyToggle" type="checkbox" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-sitemap-grid">
+        <div class="footer-brand-col">
+          <div class="footer-brand">
+            <img src="./logo.png" onerror="this.onerror=null;this.src='data:image/png;base64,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';" alt="Clarix AI" class="footer-logo-mini" />
+            <div>
+              <strong class="footer-brand-name">Clarix AI</strong> — <span dir="ltr">@clarix0_ai</span>
+              <div class="footer-sub" data-i18n="footerTag">محركات ذكية تحل أعقد المشاكل بدقة</div>
+            </div>
+          </div>
+          <div class="footer-controls" style="margin-top: 14px;">
+            <button id="openAiCallBtn" class="btn-call-nav" type="button" data-i18n="aiCallNav">📞 المساعد الذكي</button>
+            <button id="navHistoryBtn" class="btn-ghost" type="button"><span data-i18n="historyNav">🗂️ السجل المحفوظ (0/3)</span></button>
+            <button id="navContactBtn" class="btn-ghost" type="button" data-i18n="contactNav">تواصل معنا ↗</button>
+            <button id="settingsBtn" class="btn-settings" type="button" aria-label="Settings" data-i18n="settingsBtn">⚙️ الإعدادات</button>
+            <button id="langToggle" class="btn-lang" type="button">English</button>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-col-title" data-i18n="footerCompanyCol">شركة</h4>
+          <ul class="footer-link-list">
+            <li><button type="button" class="footer-link-btn" onclick="openPolicyDocModal('use_cases')" data-i18n="linkUseCases">حالات الاستخدام ↗</button></li>
+            <li><button type="button" class="footer-link-btn" onclick="openContactChannelsModal()" data-i18n="linkContact">اتصال وتواصل ↗</button></li>
+            <li><button type="button" class="footer-link-btn" onclick="openPolicyDocModal('security')" data-i18n="linkSecurity">حماية وأمان ↗</button></li>
+            <li><button type="button" class="footer-link-btn" onclick="openPolicyDocModal('refund_policy')" data-i18n="linkRefund">سياسة الاشتراك والإلغاء ↗</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-col-title" data-i18n="footerLegalCol">قانوني</h4>
+          <ul class="footer-link-list">
+            <li><button type="button" class="footer-link-btn" onclick="openPolicyDocModal('user_policy')" data-i18n="linkPrivacy">سياسة الخصوصية ↗</button></li>
+            <li><button type="button" class="footer-link-btn" onclick="openPolicyDocModal('terms')" data-i18n="linkTerms">شروط الخدمة</button></li>
+            <li><button type="button" class="footer-link-btn" onclick="openPolicyDocModal('cookies')" data-i18n="linkCookies">سياسة ملفات تعريف الارتباط</button></li>
+            <li><button type="button" class="footer-link-btn" onclick="openPolicyDocModal('subprocessors')" data-i18n="linkSubprocessors">المعالجات الفرعية</button></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div id="proSubModal" class="modal-backdrop" aria-hidden="true">
+    <div class="simple-modal-card pro-modal-card" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <div>
+          <div class="mode-tag" data-i18n="proModalBadge">اشتراك Clarix AI Pro • خطط واضحة وموثوقة</div>
+          <h3 data-i18n="proModalTitle">الترقية إلى الاشتراك المدفوع</h3>
+          <p data-i18n="proModalSub">اختر الباقة المناسبة لعملك واطّلع على طرق الدفع الآمنة والمعتمدة.</p>
+        </div>
+        <button id="closeProModal" class="btn-close" type="button" onclick="closeAnyOpenModal(this)">✕</button>
+      </div>
+
+      <div class="cycle-toggle-bar" style="margin-top:14px;">
+        <button type="button" id="modalCycleMonthly" class="cycle-btn active" onclick="setBillingCycle('monthly')" data-i18n="cycleMonthly">شهري</button>
+        <button type="button" id="modalCycleYearly" class="cycle-btn" onclick="setBillingCycle('yearly')" data-i18n="cycleYearly">سنوي (وفر شهرين)</button>
+      </div>
+
+      <div class="three-plans-grid" style="margin-top:12px;">
+        <div class="tier-card tier-pro">
+          <div class="plan-badge highlight-badge" data-i18n="tierPro">البرو</div>
+          <div class="plan-price" id="modalPricePro">$2<span>/شهر</span></div>
+          <ul class="plan-perks">
+            <li>✓ استخدام غير محدود لجميع الأدوات الـ 15</li>
+            <li>✓ فواتير وعروض أسعار بهوية وشعار مخصص</li>
+            <li>✓ تصدير Excel/CSV + دفتر العملاء والأرباح</li>
+            <li>✓ إرسال مباشر لواتساب بدون علامة المنصة</li>
+          </ul>
+          <button type="button" class="btn-primary select-plan-btn" data-plan-key="pro" data-i18n="chooseProTierBtn">اختيار البرو</button>
+        </div>
+
+        <div class="tier-card tier-ultra">
+          <div class="plan-badge" style="background:#ccfbf1; color:#0f766e;" data-i18n="tierUltra">الألترا</div>
+          <div class="plan-price" id="modalPriceUltra">$20<span>/شهر</span></div>
+          <ul class="plan-perks">
+            <li>✓ كل مزايا البرو + تصدير تقويم الموبايل (.ics)</li>
+            <li>✓ بطاقات مشاركة ومعاينة تفاعلية للعملاء</li>
+            <li>✓ أرشيف سجل دائم غير محدود + قوالب سريعة</li>
+            <li>✓ متابعة الخطط والمهام اليومية داخل لوحتك</li>
+          </ul>
+          <button type="button" class="btn-primary ultra-btn select-plan-btn" data-plan-key="ultra" data-i18n="chooseUltraTierBtn">اختيار الألترا</button>
+        </div>
+
+        <div class="tier-card tier-super">
+          <div class="plan-badge" style="background:#fef3c7; color:#92400e;" data-i18n="tierSuper">سوبر ألترا</div>
+          <div class="plan-price" id="modalPriceSuper">$100<span>/شهر</span></div>
+          <ul class="plan-perks">
+            <li>✓ صلاحيات أعمال كاملة مفتوحة بالكامل</li>
+            <li>✓ جداول وتحليلات متقدمة للفرق والمشاريع</li>
+            <li>✓ أولوية قصوى وتخصيص كامل للهوية والتقارير</li>
+            <li>✓ وصول فوري لكافة الميزات والتحديثات</li>
+          </ul>
+          <button type="button" class="btn-primary super-btn select-plan-btn" data-plan-key="super" data-i18n="chooseSuperTierBtn">اختيار سوبر ألترا</button>
+        </div>
+      </div>
+
+      <div id="cancelSubBox" class="cancel-sub-box hidden-btn">
+        <span data-i18n="activeSubNotice">اشتراكك المدفوع مُفعّل حالياً.</span>
+        <button id="cancelSubscriptionBtn" type="button" class="btn-cancel-sub" data-i18n="cancelSubBtn">إلغاء الاشتراك</button>
+      </div>
+
+            <div class="tier-comparison-strip">
+        <div class="tcomp-item">
+          <strong>البرو ($2/شهر • $20/سنة)</strong>
+          <span>مثالي للمستقلين: فواتير بهوية + Excel + أرباح وفرق صرف</span>
+        </div>
+        <div class="tcomp-item">
+          <strong>الألترا ($20/شهر • $200/سنة)</strong>
+          <span>مثالي للأعمال النشطة: تقويم (.ics) + مشاركة تفاعلية + أرشيف مفتوح</span>
+        </div>
+        <div class="tcomp-item">
+          <strong>سوبر ألترا ($100/شهر • $1000/سنة)</strong>
+          <span>مثالي للشركات والفرق: وصول كامل لكل الأدوات والتقارير والأولوية</span>
+        </div>
+      </div>
+
+      <div class="payment-methods-box">
+        <h4 data-i18n="payMethodsTitle">طرق الدفع المضمونة والآمنة</h4>
+        <p class="payment-trust-note" data-i18n="payMethodsNote">
+          تتم المدفوعات الإلكترونية عبر بوابات دفع عالمية موثوقة ومشفرة (Stripe / Apple Pay / Google Pay / Visa / Mastercard). وللمناطق التي تتطلب تنسيقاً مباشراً، تتوفر قنوات تواصل رسمية موثقة لتأكيد الاشتراك وإصدار فاتورة.
+        </p>
+
+        <div class="payment-options-list">
+          <label class="pay-option-card active">
+            <input type="radio" name="clarixPayMethod" value="card" checked />
+            <div>
+              <strong data-i18n="payOpt1Title">💳 بطاقات Visa / Mastercard وApple Pay / Google Pay</strong>
+              <span data-i18n="payOpt1Sub">دفع إلكتروني مشفر عبر بوابة دفع معتمدة مع إيصال فوري</span>
+            </div>
+          </label>
+
+          <label class="pay-option-card">
+            <input type="radio" name="clarixPayMethod" value="direct" />
+            <div>
+              <strong data-i18n="payOpt2Title">🛡️ تأكيد مباشر عبر القنوات الرسمية لـ Clarix AI</strong>
+              <span data-i18n="payOpt2Sub">تواصل مباشر عبر @clarix0_ai أو الرقم المعتمد لتفعيل الاشتراك</span>
+            </div>
+          </label>
+        </div>
+
+        <div class="form-row-2" style="margin-top:12px;">
+          <div class="form-group">
+            <label for="proMonthlyLinkInput" data-i18n="monthlyLinkLbl">رابط الدفع الشهري (Stripe / LemonSqueezy)</label>
+            <input id="proMonthlyLinkInput" type="url" placeholder="https://buy.stripe.com/..." />
+          </div>
+          <div class="form-group">
+            <label for="proYearlyLinkInput" data-i18n="yearlyLinkLbl">رابط الدفع السنوي (Stripe / LemonSqueezy)</label>
+            <input id="proYearlyLinkInput" type="url" placeholder="https://buy.stripe.com/..." />
+          </div>
+        </div>
+
+        <div class="pro-checkout-actions">
+          <button id="confirmProRequestBtn" type="button" class="btn-primary" data-i18n="confirmProBtn">تأكيد طلب الاشتراك وحفظ الاختيار</button>
+          <a href="https://x.com/clarix0_ai" target="_blank" rel="noopener" class="btn-ghost" data-i18n="verifyOfficialBtn">التحقق من الحساب الرسمي @clarix0_ai ↗</a>
+        </div>
+        <div id="proCheckoutStatus" class="saved-notice hidden-btn"></div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Pro CRM & Monthly Revenue Analytics Modal -->
+  <div id="proWorkspaceModal" class="modal-backdrop" aria-hidden="true">
+    <div class="simple-modal-card pro-modal-card" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <div>
+          <div class="mode-tag" data-i18n="crmBadge">مساحة أعمال Pro • دفتر العملاء وملخص الأرباح</div>
+          <h3 data-i18n="crmTitle">لوحة الأرباح الشهرية ودفتر العملاء</h3>
+          <p data-i18n="crmSub">تابع إجمالي فواتيرك وأرباحك المسجلة، واحفظ عملاءك الدائمين لإصدار الفواتير بضغطة واحدة.</p>
+        </div>
+        <button id="closeProWorkspaceModal" class="btn-close" type="button" onclick="closeAnyOpenModal(this)">✕</button>
+      </div>
+
+      <div id="monthlySummaryStrip" class="acc-stats-strip" style="margin-top:14px;"></div>
+
+      <div class="dash-inner-tabs" role="tablist">
+        <button type="button" class="dash-tab-btn active" data-dash-tab="clients" onclick="switchDashboardTab('clients', this)">👥 العملاء والفواتير</button>
+        <button type="button" class="dash-tab-btn" data-dash-tab="tasks" onclick="switchDashboardTab('tasks', this)">✅ المهام والخطط</button>
+        <button type="button" class="dash-tab" data-dash-tab="team" onclick="switchDashboardTab('team', this)">🛡️ الفريق والنسخ الاحتياطي</button>
+      </div>
+
+      <div id="dashTabClients" class="dash-tab-pane">
+        <div class="result-block" style="margin-top:12px;">
+          <h4 data-i18n="crmAddClientTitle">➕ إضافة عميل دائم إلى دفترك</h4>
+          <div class="form-row-2" style="margin-top:8px;">
+            <div class="form-group">
+              <input id="crmClientName" type="text" placeholder="اسم العميل أو الشركة" />
+            </div>
+            <div class="form-group">
+              <input id="crmClientPhone" type="text" placeholder="رقم الواتساب / الهاتف" />
+            </div>
+          </div>
+          <div class="action-row" style="margin-top:8px;">
+            <button id="saveCrmClientBtn" type="button" class="btn-primary" style="padding:9px 16px;" data-i18n="crmSaveBtn">حفظ العميل في الدفتر ✓</button>
+            <button id="exportMonthlyReportBtn" type="button" class="btn-sample" data-i18n="crmExportBtn">📊 تصدير تقرير الشهر Excel</button>
+          </div>
+        </div>
+
+        <div class="result-block" style="margin-top:12px;">
+          <h4 data-i18n="crmSavedListTitle">👥 العملاء المحفوظون (اضغط لإصدار فاتورة فورية)</h4>
+          <div id="crmClientsList" class="history-archive-list" style="max-height:30vh;"></div>
+        </div>
+      </div>
+
+      <div id="dashTabTasks" class="dash-tab-pane hidden-btn">
+        <div class="result-block" style="margin-top:12px;">
+          <h4 data-i18n="activeTrackerTitle">✅ متابعة المهام والخطط المحفوظة</h4>
+          <div id="dashboardActiveTasks" class="history-archive-list" style="max-height:36vh;"></div>
+        </div>
+      </div>
+
+      <div id="dashTabTeam" class="dash-tab-pane hidden-btn">
+        <div id="founderAdminPane" class="hidden-btn"></div>
+        <div id="teamSeatsSection" class="result-block" style="margin-top:12px;">
+          <h4 data-i18n="teamSeatsTitle">👥 مقاعد الفريق والشركة (Team Seats — حتى 5 أعضاء)</h4>
+          <p style="font-size:0.83rem; color:#475569; margin-bottom:8px;" data-i18n="teamSeatsSub">أنشئ رابط دعوة لأعضاء فريقك للعمل بنفس ترويسة الشركة ودفتر العملاء.</p>
+          <div class="form-row-2" style="margin-top:6px;">
+            <div class="form-group">
+              <input id="teamMemberName" type="text" placeholder="اسم العضو أو القسم (مثال: المبيعات)" />
+            </div>
+            <div class="form-group">
+              <input id="teamMemberRole" type="text" placeholder="الدور (مثال: محاسب / مدير مشاريع)" />
+            </div>
+          </div>
+          <div class="action-row" style="margin-top:8px;">
+            <button type="button" class="btn-primary" style="padding:8px 14px; font-size:0.85rem;" onclick="addTeamSeatMember()" data-i18n="addSeatBtn">＋ إنشاء دعوة عضو</button>
+          </div>
+          <div id="teamSeatsList" style="margin-top:10px;"></div>
+        </div>
+
+        <div class="backup-actions-bar">
+          <button type="button" class="btn-sample" onclick="exportClarixFullBackup()">💾 تصدير نسخة احتياطية كاملة (JSON)</button>
+          <button type="button" class="btn-sample" onclick="document.getElementById('clarixBackupImportInput').click()">📂 استعادة نسخة احتياطية</button>
+          <input id="clarixBackupImportInput" type="file" accept=".json,application/json" hidden onchange="importClarixFullBackup(this)" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Shared Interactive Result Preview Modal -->
+  <div id="sharedPreviewModal" class="modal-backdrop" aria-hidden="true">
+    <div class="simple-modal-card account-enterprise-card" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <div>
+          <div class="mode-tag" data-i18n="sharedBadge">بطاقة مشاركة تفاعلية • Clarix AI</div>
+          <h3 id="sharedPreviewTitle" data-i18n="sharedTitle">معاينة النتيجة والعرض التفاعلي</h3>
+          <p id="sharedPreviewSub" data-i18n="sharedSub">نسخة جاهزة للمشاركة مع العميل أو الشريك أو الزميل.</p>
+        </div>
+        <button id="closeSharedPreviewModal" class="btn-close" type="button" onclick="closeAnyOpenModal(this)">✕</button>
+      </div>
+      <div id="sharedPreviewBody" class="output-content" style="margin-top:14px; min-height:180px;"></div>
+      <div class="action-row" style="margin-top:14px;">
+        <button type="button" class="btn-primary" onclick="window.print()" data-i18n="printBtn">🧾 طباعة / PDF</button>
+        <button type="button" class="btn-sample" onclick="document.getElementById('sharedPreviewModal')?.classList.remove('open');" data-i18n="closeBtn">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Hidden User Policy & Terms of Use Modal (Bilingual AR/EN) -->
+  <div id="userPolicyModal" class="modal-backdrop" aria-hidden="true">
+    <div class="simple-modal-card account-enterprise-card" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <div>
+          <div id="policyModalBadge" class="mode-tag">Clarix AI • Last Updated: December 2026</div>
+          <h3 id="policyModalTitle">User Policy & Terms of Use — Clarix AI</h3>
+          <p id="policyModalSub">سياسة المستخدم وشروط الاستخدام لمنصة Clarix AI</p>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <button type="button" id="policyLangToggleBtn" class="btn-lang" onclick="togglePolicyModalLang()">English / العربية</button>
+          <button id="closeUserPolicyModal" class="btn-close" type="button" onclick="closeAnyOpenModal(this)">✕</button>
+        </div>
+      </div>
+      <div id="userPolicyContent" class="info-doc-body" style="max-height:62vh; overflow-y:auto;"></div>
+    </div>
+  </div>
+
+  
+  <script>
+    function closeAnyOpenModal(triggerEl) {
+      try {
+        if (triggerEl && triggerEl.closest) {
+          var parentModal = triggerEl.closest('.modal-backdrop');
+          if (parentModal) {
+            parentModal.classList.remove('open');
+            parentModal.style.removeProperty('display');
+            parentModal.setAttribute('aria-hidden', 'true');
+            if (parentModal.id === 'workspaceModal') {
+              try { if (typeof stopVoiceIfActive === 'function') stopVoiceIfActive(); } catch (e) {}
+              if (typeof quotaTimerInterval !== 'undefined' && quotaTimerInterval) {
+                clearInterval(quotaTimerInterval);
+                quotaTimerInterval = null;
+              }
+              if (typeof activeToolId !== 'undefined') activeToolId = null;
+            }
+            return;
+          }
+        }
+      } catch (err) {}
+      document.querySelectorAll('.modal-backdrop.open').forEach(function(m) {
+        m.classList.remove('open');
+        m.style.removeProperty('display');
+        m.setAttribute('aria-hidden', 'true');
+      });
+    }
+  </script>
+
+  <script src="./app.js"></script>
+</body>
+</html>
